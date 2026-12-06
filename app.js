@@ -548,7 +548,7 @@
               <button type="button" class="btn-soft" data-close-inline>プレーヤーを閉じる</button>
             </div>
             <p class="embed-help-note">
-              ※ 一部の楽曲は権利者設定や地域制限により埋め込み再生できない場合があります。再生できない場合は「YouTubeで直接開く」からお楽しみください。
+              ※ 権利者設定や地域制限で埋め込み再生できない曲がある。その場合は「YouTubeで直接開く」を使用
             </p>
           </div>
         </div>
@@ -710,11 +710,11 @@
     if (!bodyEl) return;
 
     const noticeHtml = ed.ann
-      ? `<p class="announced-notice"><strong>第${ed.e}回（${ed.y}年12月31日放送予定）</strong>は出場歌手が発表されています。曲目・曲順は公式発表前のため歌手一覧を表示しています。</p>`
+      ? `<p class="announced-notice"><strong>第${ed.e}回（${ed.y}年12月31日放送予定）</strong>は出場歌手発表済み。曲目・曲順は公式発表前のため歌手一覧を表示</p>`
       : "";
 
     if (filtered.length === 0) {
-      bodyEl.innerHTML = `${noticeHtml}<div class="empty-state">条件に一致する歌手・楽曲が見つかりませんでした。絞り込み条件を解除してみてください。</div>`;
+      bodyEl.innerHTML = `${noticeHtml}<div class="empty-state">条件に一致する歌手・楽曲がない。絞り込みを解除</div>`;
       return;
     }
 
@@ -829,7 +829,7 @@
 
     if (!listEl) return;
     if (matches.length === 0) {
-      listEl.innerHTML = `<div class="empty-state">「${escHtml(raw)}」に一致する出場歌手・楽曲が見つかりませんでした。表記（ひらがな・カタカナ・英語など）を変えてお試しください。</div>`;
+      listEl.innerHTML = `<div class="empty-state">「${escHtml(raw)}」に一致する出場歌手・楽曲がない。表記（ひらがな・カタカナ・英語など）を変更</div>`;
       return;
     }
 
