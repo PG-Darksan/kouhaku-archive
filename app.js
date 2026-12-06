@@ -652,8 +652,8 @@
     // Meta Grid
     const metaCells = [
       { k: "放送日", v: ed.dt || `${ed.y}年12月31日` },
-      { k: "会場", v: ed.vn || "NHKホール" },
     ];
+    if (ed.vn) metaCells.push({ k: "会場", v: ed.vn });
     if (ed.h) {
       if (ed.h.a) {
         metaCells.push({ k: "司会", v: ed.h.a });
